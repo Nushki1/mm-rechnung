@@ -2,14 +2,13 @@ import { useEffect, useMemo, useState } from "react"
 import { supabase } from "./supabase"
 
 const LEISTUNGEN = [
-  "Unterhaltsreinigung",
-  "Fensterreinigung",
+  "Fachgerechte Glass-/ & Rahmenreinigung, beidseitig",
   "Treppenhausreinigung",
   "Grundreinigung",
   "Büroreinigung",
   "Wohnungsreinigung",
   "Badreinigung",
-  "Küchenreinigung",
+  "Küchengrundreinigung",
   "Sonstiges",
 ]
 
