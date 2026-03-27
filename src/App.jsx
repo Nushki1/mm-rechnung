@@ -750,6 +750,13 @@ async function logEvent({ typ, titel, aktion, extra = "" }) {
   const status =
     gesamt >= Number(aktuelleRechnung.preis || 0) ? "gezahlt" : "teilweise bezahlt"
 
+    console.log("ZAHLUNG START", {
+  aktiveRechnungId,
+  aktuelleRechnung,
+  zahlungDatum,
+  zahlungBetrag,
+})
+
   const { error } = await supabase
     .from("rechnungen")
     .update({
@@ -761,6 +768,8 @@ async function logEvent({ typ, titel, aktion, extra = "" }) {
       updated_at: new Date().toISOString(),
     })
     .eq("id", aktiveRechnungId)
+
+    console.log("ZAHLUNG ERROR", error)
 
   if (error) {
     alert(error.message)
@@ -870,7 +879,7 @@ async function logEvent({ typ, titel, aktion, extra = "" }) {
       return
     }
 
-    const kundeObjekt = kunden.find((k) => k.id === rechnung.kundeId)
+    const kundeObjekt = kunden.find((k) => k.id === rechnung.kunde_id)
     const kundenName = kundeObjekt?.name || rechnung.kunde || ""
     const kundenNummer = kundeObjekt?.kundennummer || rechnung.kundennummer || ""
     const kundenStrasse = kundeObjekt?.strasse || ""
