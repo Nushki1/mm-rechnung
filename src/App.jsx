@@ -1173,7 +1173,7 @@ async function logEvent({ typ, titel, aktion, extra = "" }) {
           <div class="section-title">Bankverbindung</div>
           <div class="box">
             <p><strong>Kontoinhaber:</strong> Ramona Horsten</p>
-            <p><strong>IBAN:</strong> DE83 3104 0015 0191 7939 00</p>
+            <p><strong>IBAN:</strong> DE80 1101 0101 5527 2705 13</p>
             <p><strong>BIC:</strong> COBADEFFXXX</p>
             <p><strong>Bank:</strong> Commerzbank</p>
           </div>
